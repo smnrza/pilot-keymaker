@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilot Browser — Key Maker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Inter,system-ui,sans-serif;background:#f4f6fb;color:#1c2330}
+header{background:#fff;border-bottom:1px solid #e3e8f2;padding:14px 28px;display:flex;align-items:center;gap:12px}
+header h1{font-size:19px;margin:0}header h1 span{background:linear-gradient(135deg,#4f8cff,#9b6bff);-webkit-background-clip:text;color:transparent}
+.tag{background:#fff3e0;color:#b25e00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+main{max-width:1100px;margin:22px auto;padding:0 20px;display:grid;grid-template-columns:420px 1fr;gap:18px}
+.card{background:#fff;border:1px solid #e3e8f2;border-radius:14px;padding:18px 20px}
+h3{margin:0 0 12px;font-size:15px}
+label{display:block;font-size:12px;font-weight:600;color:#4a5366;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1px solid #d9dee7;border-radius:9px;padding:9px 11px;font:inherit;font-size:13.5px;outline:none;background:#fff;color:#1c2330}
+input:focus,select:focus,textarea:focus{border-color:#2f6fec}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{border:none;border-radius:9px;padding:10px 14px;font:600 13.5px inherit;font-family:inherit;cursor:pointer;background:#2f6fec;color:#fff}
+.btn:hover{background:#245ed4}.btn.ghost{background:#f3f5f9;color:#1c2330;border:1px solid #e3e8f2}.btn.sm{padding:6px 10px;font-size:12px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;font-weight:400}.chk input{width:auto}
+.out{margin-top:16px;display:none}.out textarea{height:110px;font:12.5px Consolas,monospace}
+.note{font-size:12px;color:#677084;line-height:1.5}
+.keyst{font-size:12.5px;margin-top:8px}.keyst.ok{color:#1fa463}.keyst.no{color:#d93a3a}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px;border-bottom:1px solid #eef1f6;text-align:left}th{color:#677084;font-weight:600}
+td.k{font-family:Consolas,monospace;font-size:11px;color:#677084;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exp{color:#d93a3a}.soon{color:#d9822b}
+.tabs{margin-left:auto;display:flex;gap:6px}.tabs button{border:1px solid #e3e8f2;background:#f3f5f9;border-radius:9px;padding:7px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}.tabs button.on{background:#2f6fec;color:#fff;border-color:#2f6fec}
+.seg2{display:flex;gap:8px;margin-bottom:6px}.seg2 button{flex:1;border:1px solid #e3e8f2;background:#f7f9fc;border-radius:10px;padding:10px;font:600 13px inherit;font-family:inherit;cursor:pointer;text-align:left}.seg2 button small{display:block;font-weight:400;color:#677084;font-size:11.5px}.seg2 button.on{border-color:#2f6fec;background:#eef4ff}
+.step{display:flex;gap:10px;margin:12px 0;align-items:flex-start;font-size:13px;color:#1c2330}.step b.n{width:22px;height:22px;border-radius:50%;background:#2f6fec;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.fl{display:flex;align-items:center;gap:8px;background:#f7f9fc;border:1px solid #eef1f6;border-radius:8px;padding:7px 10px;margin:5px 0;font-size:12.5px}.fl span{flex:1}
+a.btn{display:inline-block;text-decoration:none}
+code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px 7px;font-size:12.5px}
+</style></head><body>
+<header><h1>Pilot <span>Browser</span> · Key Maker</h1><span class="tag">PRIVATE — only for Reza</span>
+<nav class="tabs"><button class="on" data-t="keys">🔑 License keys</button><button data-t="upd">⬆ Publish update</button></nav></header>
+<main id="t-keys">
+  <div>
+    <div class="card">
+      <h3>🔐 Your private key</h3>
+      <div class="note">Choose <b>private-key.pem</b> from this folder. Never send this file to anyone — whoever has it can make keys.</div>
+      <div id="unlockBox" style="display:none;margin-top:10px">
+        <div class="note">Your key is saved on this device, locked with your password.</div>
+        <div class="row" style="margin-top:8px"><input type="password" id="upw" placeholder="Password"><button class="btn" id="unlock" style="flex:none">Unlock</button></div>
+        <a class="note" id="forget" style="cursor:pointer;color:#d93a3a">Remove saved key from this device</a>
+      </div>
+      <div id="pickBox">
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="pick">Choose private-key.pem</button><input type="file" id="pf" accept=".pem" hidden></div>
+        <label>Save on this device with a password (optional — next time just type the password)</label>
+        <input type="password" id="spw" placeholder="Choose a strong password (12+ characters)">
+      </div>
+      <div class="keyst no" id="kst">No private key loaded</div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>🔑 Make a license key</h3>
+      <label>Customer name</label><input id="name" placeholder="e.g. Rafi Ahmed">
+      <label>Machine ID (from the customer's activation screen)</label><input id="mid" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <label class="chk"><input type="checkbox" id="anypc"> Works on any computer (not locked to one PC)</label>
+      <div class="row">
+        <div><label>Plan</label><select id="plan"><option value="7">Trial · 7 days</option><option value="30" selected>Monthly · 30 days</option><option value="90">3 months</option><option value="180">6 months</option><option value="365">Yearly · 365 days</option><option value="0">Lifetime</option><option value="c">Custom days…</option></select></div>
+        <div><label>Expires</label><input id="exp" type="date"></div>
+      </div>
+      <label>Note (optional, only saved here)</label><input id="memo" placeholder="paid 500 tk bKash">
+      <button class="btn" id="make" style="width:100%;margin-top:16px">Make key</button>
+      <div class="out" id="out"><label>License key — send this to the customer</label><textarea id="key" readonly></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" id="copy">Copy key</button><button class="btn ghost" id="copymsg">Copy with message</button></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>📋 Issued keys</h3><div><input id="q" placeholder="Search…" style="width:180px;padding:6px 10px"> <button class="btn ghost sm" id="csv">Export CSV</button></div></div>
+    <table><thead><tr><th>Date</th><th>Customer</th><th>Machine</th><th>Plan</th><th>Expires</th><th>Key</th><th></th></tr></thead><tbody id="log"></tbody></table>
+    <p class="note">The list is kept in this browser. Export CSV now and then as a backup.</p>
+  </div>
+</main>
+<main id="t-upd" style="display:none">
+  <div>
+    <div class="card"><h3>🔐 Private key</h3><div class="keyst" id="kst2"></div><div class="note">Load it in the License keys tab — updates are signed with the same key, so nobody else can send an update to your customers.</div></div>
+    <div class="card" style="margin-top:16px">
+      <h3>⬆ What are you publishing?</h3>
+      <div class="seg2"><button class="on" data-k="app">Full update<small>new Setup .exe</small></button><button data-k="light">Small update<small>PostPilot / Group Toolkit</small></button></div>
+      <div id="k-app">
+        <label>Setup file (PilotBrowser-Setup-x.y.z.exe)</label><input type="file" id="uSetup" accept=".exe">
+        <label>Version</label><input id="uVer" placeholder="1.7.0">
+      </div>
+      <div id="k-light" style="display:none">
+        <label>For app version (the version your customers have now)</label><input id="lFor" placeholder="1.6.2">
+        <label>Update number</label><input id="lRev" type="number" min="1" value="1">
+        <label>PostPilot index.html (optional)</label><input type="file" id="lPP" accept=".html">
+        <label>Group Toolkit folder (optional)</label><input type="file" id="lGT" webkitdirectory>
+      </div>
+      <label>What's new (customers see this)</label><textarea id="uNotes" style="height:90px" placeholder="• Media Downloader is faster&#10;• Fixed Reels upload"></textarea>
+      <button class="btn" id="uMake" style="width:100%;margin-top:14px">Make update files</button>
+      <div class="note" id="uMsg" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>📤 Upload to GitHub</h3>
+    <div id="uOut" class="note">Make the update files first. Then this box shows exactly what to upload.</div>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let PK=null;
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64uStr=s=>b64u(new TextEncoder().encode(s));
+async function loadPem(pem){
+  try{ const der=Uint8Array.from(atob(pem.replace(/-----[^-]+-----/g,'').replace(/\s+/g,'')),c=>c.charCodeAt(0));
+    PK=await crypto.subtle.importKey('pkcs8',der,{name:'Ed25519'},false,['sign']); $('#kst').className='keyst ok'; $('#kst').textContent='✓ Private key loaded'; return true; }
+  catch(e){ PK=null; $('#kst').className='keyst no'; $('#kst').textContent='Could not read that key ('+e.message+'). Use a recent Chrome, or the make-key.mjs script.'; return false; }
+}
+$('#pick').onclick=()=>$('#pf').click();
+// the private key never leaves this device: saved only in this browser, encrypted (AES-GCM, key from your password via PBKDF2 600k)
+const enc=new TextEncoder(), dec=new TextDecoder();
+const toB=a=>btoa(String.fromCharCode(...new Uint8Array(a))), fromB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pwKey(pw,salt){ const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']); }
+async function savePem(pem,pw){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await pwKey(pw,salt),enc.encode(pem)); localStorage.pbpkEnc=JSON.stringify({s:toB(salt),i:toB(iv),c:toB(ct)}); }
+async function openPem(pw){ const o=JSON.parse(localStorage.pbpkEnc); const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB(o.i)},await pwKey(pw,fromB(o.s)),fromB(o.c)); return dec.decode(pt); }
+delete localStorage.pbpk;   // older Key Maker kept it unencrypted
+const showBoxes=()=>{ const saved=!!localStorage.pbpkEnc&&!PK; $('#unlockBox').style.display=saved?'':'none'; $('#pickBox').style.display=saved||PK?'none':''; };
+$('#pf').onchange=async()=>{ const f=$('#pf').files[0]; if(!f) return; const t=await f.text(); const pw=$('#spw').value;
+  if(pw && pw.length<12) return alert('Use a password of at least 12 characters (or leave it empty to not save the key)');
+  if(await loadPem(t) && pw){ await savePem(t,pw); $('#kst').textContent='✓ Private key loaded and saved on this device (locked with your password)'; } showBoxes(); };
+$('#unlock').onclick=async()=>{ $('#unlock').textContent='…'; try{ await loadPem(await openPem($('#upw').value)); $('#upw').value=''; }catch(e){ $('#kst').className='keyst no'; $('#kst').textContent='Wrong password'; } $('#unlock').textContent='Unlock'; showBoxes(); };
+$('#upw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#unlock').click(); });
+$('#forget').onclick=()=>{ if(confirm('Remove the saved key from this device? You will need private-key.pem again.')){ delete localStorage.pbpkEnc; PK=null; $('#kst').className='keyst no'; $('#kst').textContent='No private key loaded'; showBoxes(); } };
+showBoxes();
+const fmt=d=>d.toISOString().slice(0,10);
+function setExp(){ const v=$('#plan').value; if(v==='c'){ const d=prompt('How many days?','15'); if(!d) return; $('#plan').dataset.days=d; } const days=v==='c'?+$('#plan').dataset.days:+v; $('#exp').value=days>0?fmt(new Date(Date.now()+days*864e5)):''; $('#exp').disabled=days===0; }
+$('#plan').onchange=setExp; setExp();
+$('#anypc').onchange=()=>{ $('#mid').disabled=$('#anypc').checked; };
+$('#make').onclick=async()=>{
+  if(!PK) return alert('Load your private-key.pem first');
+  const name=$('#name').value.trim(); if(!name) return alert('Enter the customer name');
+  let mid=$('#anypc').checked?'*':$('#mid').value.trim().toUpperCase();
+  if(mid!=='*' && !/^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(mid)) return alert('Machine ID looks wrong — it should look like 3E4C-24B0-0726-633C');
+  const planTxt=$('#plan').selectedOptions[0].textContent.replace('Custom days…',($('#plan').dataset.days||'')+' days');
+  const payload={n:name,m:mid,e:$('#plan').value==='0'?null:($('#exp').value||null),p:planTxt,i:fmt(new Date())};
+  const body=b64uStr(JSON.stringify(payload));
+  const sig=await crypto.subtle.sign({name:'Ed25519'},PK,new TextEncoder().encode(body));
+  const key='PB1-'+body+'.'+b64u(sig);
+  $('#key').value=key; $('#out').style.display='block';
+  const log=JSON.parse(localStorage.pblog||'[]'); log.unshift({...payload,memo:$('#memo').value.trim(),key}); localStorage.pblog=JSON.stringify(log); render();
+};
+$('#copy').onclick=()=>{ navigator.clipboard.writeText($('#key').value); $('#copy').textContent='Copied ✓'; setTimeout(()=>$('#copy').textContent='Copy key',1400); };
+$('#copymsg').onclick=()=>{ const l=JSON.parse(localStorage.pblog||'[]')[0]; navigator.clipboard.writeText(`Your Pilot Browser license key${l&&l.e?' (valid until '+l.e+')':' (lifetime)'}:\n\n${$('#key').value}\n\nOpen Pilot Browser, paste the key and press Activate.\n— Reza · ThinkSys IT`); $('#copymsg').textContent='Copied ✓'; setTimeout(()=>$('#copymsg').textContent='Copy with message',1400); };
+function render(){
+  const q=$('#q').value.toLowerCase(), now=fmt(new Date()), soon=fmt(new Date(Date.now()+7*864e5));
+  const log=JSON.parse(localStorage.pblog||'[]').filter(l=>(l.n+' '+l.m+' '+(l.memo||'')).toLowerCase().includes(q));
+  $('#log').innerHTML=log.map((l,i)=>`<tr><td>${l.i}</td><td>${l.n.replace(/</g,'&lt;')}${l.memo?`<div class="note">${l.memo.replace(/</g,'&lt;')}</div>`:''}</td><td>${l.m==='*'?'Any PC':l.m}</td><td>${l.p}</td>
+    <td class="${l.e&&l.e<now?'exp':l.e&&l.e<=soon?'soon':''}">${l.e||'Lifetime'}</td><td class="k" title="${l.key}">${l.key}</td><td><button class="btn ghost sm" data-c="${i}">Copy</button></td></tr>`).join('')||'<tr><td colspan="7" class="note" style="text-align:center;padding:20px">No keys yet</td></tr>';
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ navigator.clipboard.writeText(log[+b.dataset.c].key); b.textContent='✓'; });
+}
+$('#q').oninput=render; render();
+
+/* ---------------- Publish update ---------------- */
+const GH={owner:'smnrza',repo:'pilot-browser-releases'};
+const GT_KEY='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA04wfXIeGp7s8KkA9ufbZFny78GdWlFd3rUDcewpSwMXcrfSzUyMtHNq2nwubxkAlZPoBKXYJNGwFnc0fndyglwTT4e6EfD6+ednLw4fdr6y5xDeCtLWI/ML75KerYUpYVFltr10nSsTIIsZmPQATmOU/RPLaD5Icdd1gY+OSKfyhdnnIYzYRMIMzisR9JxdnjTku8N/m0fSHCqz2qKBGkrb74l3HiWGSDOnfO66meB4qf9LMK92kuKD91eVQp7aBAwII/Af1GLQkjWqk6g45KTzRO/GUABgs46qd7479S4Iyt3QIe/uFvs9Z+SuDNbheJ+Ehx8yFow28SonxdFD/ZwIDAQAB';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $('#t-keys').style.display=b.dataset.t==='keys'?'':'none'; $('#t-upd').style.display=b.dataset.t==='upd'?'':'none'; $('#kst2').className='keyst '+(PK?'ok':'no'); $('#kst2').textContent=PK?'✓ Private key loaded':'Not loaded — open the License keys tab and choose private-key.pem'; });
+let KIND='app';
+document.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{ KIND=b.dataset.k; document.querySelectorAll('.seg2 button').forEach(x=>x.classList.toggle('on',x===b)); $('#k-app').style.display=KIND==='app'?'':'none'; $('#k-light').style.display=KIND==='light'?'':'none'; });
+$('#uSetup').onchange=()=>{ const f=$('#uSetup').files[0]; const m=f&&f.name.match(/(\d+\.\d+\.\d+)/); if(m) $('#uVer').value=m[1]; };
+const lastApp=()=>{ try{ return JSON.parse(localStorage.pbLastApp||'null'); }catch(e){ return null; } };
+if(lastApp()) $('#lFor').value=lastApp().version;
+$('#lFor').oninput=()=>{ $('#lRev').value=(+(JSON.parse(localStorage.pbRevs||'{}')[$('#lFor').value]||0))+1; }; $('#lFor').oninput();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const shaHex=async buf=>hex(await crypto.subtle.digest('SHA-256',buf));
+const b64=buf=>{ let s='',a=new Uint8Array(buf); for(let i=0;i<a.length;i+=0x8000) s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000)); return btoa(s); };
+const relUrl=(tag,name)=>`https://github.com/${GH.owner}/${GH.repo}/releases/download/${tag}/${encodeURIComponent(name)}`;
+async function signed(payload){ const p=JSON.stringify(payload); const sig=await crypto.subtle.sign({name:'Ed25519'},PK,new TextEncoder().encode(p)); return JSON.stringify({p,s:b64u(sig)},null,1); }
+function dlLink(name,text,type){ const u=URL.createObjectURL(new Blob([text],{type:type||'application/json'})); return `<div class="fl">📄 <span>${name}</span><a class="btn ghost sm" href="${u}" download="${name}">Download</a></div>`; }
+$('#uMake').onclick=async()=>{
+  if(!PK) return alert('Load your private-key.pem first (License keys tab)');
+  const notes=$('#uNotes').value.trim(), date=fmt(new Date()); $('#uMsg').textContent='Working…';
+  try{
+    let payload, tag, files=[], extra='';
+    if(KIND==='app'){
+      const f=$('#uSetup').files[0], ver=$('#uVer').value.trim(); if(!f) throw new Error('Choose the Setup .exe'); if(!/^\d+\.\d+\.\d+$/.test(ver)) throw new Error('Version should look like 1.7.0');
+      tag='v'+ver; $('#uMsg').textContent='Reading the Setup file…';
+      const sha=await shaHex(await f.arrayBuffer());
+      const appSec={version:ver,url:relUrl(tag,f.name),sha256:sha,size:f.size,notes,date};
+      payload={app:appSec}; localStorage.pbLastApp=JSON.stringify(appSec);
+      files.push(`<div class="fl">💿 <span>${f.name} <small>(${(f.size/1048576).toFixed(0)} MB — the file you chose)</small></span></div>`);
+    } else {
+      const forApp=$('#lFor').value.trim(), rev=+$('#lRev').value; if(!/^\d+\.\d+\.\d+$/.test(forApp)) throw new Error('Enter the app version, like 1.6.2'); if(!(rev>0)) throw new Error('Update number must be 1 or more');
+      const bundle={files:{}};
+      const pp=$('#lPP').files[0]; if(pp) bundle.files['postpilot/index.html']=b64(await pp.arrayBuffer());
+      const gt=[...$('#lGT').files];
+      if(gt.length){ const root=gt[0].webkitRelativePath.split('/')[0];
+        for(const f of gt){ const rel=f.webkitRelativePath.split('/').slice(1).join('/'); if(!rel||/(^|\/)\./.test(rel)||/README\.md$/i.test(rel)) continue;
+          let buf=await f.arrayBuffer();
+          if(rel==='manifest.json'){ const m=JSON.parse(new TextDecoder().decode(buf)); m.key=GT_KEY; buf=new TextEncoder().encode(JSON.stringify(m,null,2)); }
+          bundle.files['builtin-extensions/group-toolkit/'+rel]=b64(buf); }
+        if(!bundle.files['builtin-extensions/group-toolkit/manifest.json']) throw new Error('That folder has no manifest.json — choose the group-toolkit folder itself');
+      }
+      if(!Object.keys(bundle.files).length) throw new Error('Choose PostPilot index.html and/or the Group Toolkit folder');
+      tag=`v${forApp}-u${rev}`; const name=`small-update-${forApp}-u${rev}.json`; const text=JSON.stringify(bundle);
+      const sha=await shaHex(new TextEncoder().encode(text));
+      payload={light:{forApp,rev,url:relUrl(tag,name),sha256:sha,notes,date}};
+      const la=lastApp(); if(la) payload.app=la; else extra='<p class="note" style="color:#d9822b">Tip: no full update made from this Key Maker yet — customers on older versions won\'t see a full update in this file. That\'s fine if everyone already has '+forApp+'.</p>';
+      const revs=JSON.parse(localStorage.pbRevs||'{}'); revs[forApp]=rev; localStorage.pbRevs=JSON.stringify(revs);
+      files.push(dlLink(name,text));
+    }
+    files.unshift(dlLink('latest.json',await signed(payload)));
+    const title=KIND==='app'?`Pilot Browser ${$('#uVer').value.trim()}`:`Small update ${$('#lRev').value} for ${$('#lFor').value.trim()}`;
+    const newUrl=`https://github.com/${GH.owner}/${GH.repo}/releases/new?tag=${encodeURIComponent(tag)}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(notes)}`;
+    $('#uOut').innerHTML=`<div class="step"><b class="n">1</b><div>Download these files:${files.join('')}</div></div>
+      <div class="step"><b class="n">2</b><div><a class="btn" href="${newUrl}" target="_blank">Open GitHub → new release</a><br><span class="note">Tag <code class="t">${tag}</code> and title are filled in for you.</span></div></div>
+      <div class="step"><b class="n">3</b><div>Drag <b>all the files above</b> into "Attach binaries", keep <b>Set as the latest release</b> ticked, press <b>Publish release</b>.</div></div>
+      <div class="step"><b class="n">4</b><div>Done — every Pilot Browser checks within a few hours (or at once from About → Check now).</div></div>${extra}`;
+    $('#uMsg').textContent='✓ Ready — follow the steps on the right';
+  }catch(e){ $('#uMsg').textContent='⚠ '+e.message; }
+};
+$('#csv').onclick=()=>{ const log=JSON.parse(localStorage.pblog||'[]'); const csv='date,customer,machine,plan,expires,note,key\n'+log.map(l=>[l.i,l.n,l.m,l.p,l.e||'lifetime',l.memo||'',l.key].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='pilot-browser-keys.csv'; a.click(); };
+</script>
+</body></html>
