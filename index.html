@@ -41,9 +41,10 @@ code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px
         <a class="note" id="forget" style="cursor:pointer;color:#d93a3a">Remove saved key from this device</a>
       </div>
       <div id="pickBox">
-        <div class="row" style="margin-top:10px"><button class="btn ghost" id="pick">Choose private-key.pem</button><input type="file" id="pf" accept=".pem" hidden></div>
+        <div class="row" id="chooseRow" style="margin-top:10px"><button class="btn ghost" id="pick">Choose private-key.pem</button><input type="file" id="pf" accept=".pem" hidden></div>
         <label>Save on this device with a password (optional — next time just type the password)</label>
-        <input type="password" id="spw" placeholder="Choose a strong password (12+ characters)">
+        <div class="row"><input type="password" id="spw" placeholder="Choose a strong password (12+ characters)"><button class="btn" id="saveKeyBtn" style="flex:none" disabled>Save</button></div>
+        <div class="note" style="margin-top:6px">Saved only in this browser on this device. Open the Key Maker in the same browser next time to skip this.</div>
       </div>
       <div class="keyst no" id="kst">No private key loaded</div>
     </div>
@@ -112,11 +113,22 @@ async function pwKey(pw,salt){ const base=await crypto.subtle.importKey('raw',en
 async function savePem(pem,pw){ const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12)); const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await pwKey(pw,salt),enc.encode(pem)); localStorage.pbpkEnc=JSON.stringify({s:toB(salt),i:toB(iv),c:toB(ct)}); }
 async function openPem(pw){ const o=JSON.parse(localStorage.pbpkEnc); const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB(o.i)},await pwKey(pw,fromB(o.s)),fromB(o.c)); return dec.decode(pt); }
 delete localStorage.pbpk;   // older Key Maker kept it unencrypted
-const showBoxes=()=>{ const saved=!!localStorage.pbpkEnc&&!PK; $('#unlockBox').style.display=saved?'':'none'; $('#pickBox').style.display=saved||PK?'none':''; };
+let loadedPem='';
+const isSaved=()=>!!localStorage.pbpkEnc;
+const showBoxes=()=>{
+  $('#unlockBox').style.display=(isSaved()&&!PK)?'':'none';
+  $('#pickBox').style.display=isSaved()?'none':'';          // once saved, nothing to choose
+  $('#chooseRow').style.display=PK?'none':'';               // key already in memory: just offer Save
+  $('#saveKeyBtn').disabled=!(PK && $('#spw').value.length>=12);
+};
+async function doSave(){ if(!PK||$('#spw').value.length<12) return; await savePem(loadedPem,$('#spw').value); $('#spw').value=''; $('#kst').className='keyst ok'; $('#kst').textContent='✓ Saved on this device — next time just type your password'; showBoxes(); }
 $('#pf').onchange=async()=>{ const f=$('#pf').files[0]; if(!f) return; const t=await f.text(); const pw=$('#spw').value;
   if(pw && pw.length<12) return alert('Use a password of at least 12 characters (or leave it empty to not save the key)');
-  if(await loadPem(t) && pw){ await savePem(t,pw); $('#kst').textContent='✓ Private key loaded and saved on this device (locked with your password)'; } showBoxes(); };
-$('#unlock').onclick=async()=>{ $('#unlock').textContent='…'; try{ await loadPem(await openPem($('#upw').value)); $('#upw').value=''; }catch(e){ $('#kst').className='keyst no'; $('#kst').textContent='Wrong password'; } $('#unlock').textContent='Unlock'; showBoxes(); };
+  if(await loadPem(t)){ loadedPem=t; if(pw) await doSave(); else $('#kst').textContent='✓ Private key loaded. To skip this next time, type a password below and press Save.'; } showBoxes(); };
+$('#spw').oninput=()=>{ $('#saveKeyBtn').disabled=!(PK && $('#spw').value.length>=12); };
+$('#spw').addEventListener('keydown',e=>{ if(e.key==='Enter') doSave(); });
+$('#saveKeyBtn').onclick=doSave;
+$('#unlock').onclick=async()=>{ $('#unlock').textContent='…'; try{ const pem=await openPem($('#upw').value); await loadPem(pem); loadedPem=pem; $('#upw').value=''; }catch(e){ $('#kst').className='keyst no'; $('#kst').textContent='Wrong password'; } $('#unlock').textContent='Unlock'; showBoxes(); };
 $('#upw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#unlock').click(); });
 $('#forget').onclick=()=>{ if(confirm('Remove the saved key from this device? You will need private-key.pem again.')){ delete localStorage.pbpkEnc; PK=null; $('#kst').className='keyst no'; $('#kst').textContent='No private key loaded'; showBoxes(); } };
 showBoxes();
