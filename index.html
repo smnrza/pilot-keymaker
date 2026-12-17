@@ -30,7 +30,7 @@ a.btn{display:inline-block;text-decoration:none}
 code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px 7px;font-size:12.5px}
 </style></head><body>
 <header><h1>Pilot <span>&amp;</span> Nexa · Key Maker</h1><span class="tag">PRIVATE — only for Reza</span>
-<nav class="tabs"><button class="on" data-t="keys">🔑 License keys</button><button data-t="upd">⬆ Publish update (Pilot)</button></nav></header>
+<nav class="tabs"><button class="on" data-t="keys">🔑 License keys</button><button data-t="upd">⬆ Publish update (Pilot)</button><button data-t="store">🧩 Extension store</button></nav></header>
 <main id="t-keys">
   <div>
     <div class="card">
@@ -70,6 +70,33 @@ code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px
     <div style="display:flex;justify-content:space-between;align-items:center"><h3>📋 Issued keys</h3><div><input id="q" placeholder="Search…" style="width:180px;padding:6px 10px"> <button class="btn ghost sm" id="csv">Export CSV</button></div></div>
     <table><thead><tr><th>Date</th><th>For</th><th>Customer</th><th>Machine</th><th>Plan</th><th>Expires</th><th>Key</th><th></th></tr></thead><tbody id="log"></tbody></table>
     <p class="note">The list is kept in this browser. Export CSV now and then as a backup.</p>
+  </div>
+</main>
+<main id="t-store" style="display:none">
+  <div>
+    <div class="card"><h3>🔐 Private key</h3><div class="keyst" id="kst3"></div><div class="note">The store list is signed with the same key, so only extensions you publish reach the team's browsers.</div></div>
+    <div class="card" style="margin-top:16px">
+      <h3>🧩 Add or update an extension</h3>
+      <label>Extension folder (the one with manifest.json)</label><input type="file" id="sDir" webkitdirectory>
+      <div class="note" id="sInfo" style="margin-top:6px"></div>
+      <label>Name in the store</label><input id="sName">
+      <label>Short description</label><textarea id="sDesc" style="height:60px"></textarea>
+      <label>What's new (team sees this)</label><textarea id="sNew" style="height:70px" placeholder="• Faster scanning&#10;• New Export button"></textarea>
+      <label>Show in</label>
+      <div class="prod" id="sFor"><button data-f="nexa" class="on">Nexa</button><button data-f="pilot">Pilot</button><button data-f="both">Both</button></div>
+      <label class="chk"><input type="checkbox" id="sReq"> For everyone — install it on every team browser by itself</label>
+      <label>Screenshots (optional, PNG/JPG — leave empty to keep the old ones)</label><input type="file" id="sShots" accept="image/png,image/jpeg,image/webp" multiple>
+      <button class="btn" id="sMake" style="width:100%;margin-top:16px">Make store files</button>
+      <div class="note" id="sMsg" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card" id="sOut" style="display:none"></div>
+    <div class="card" style="margin-top:16px">
+      <h3>📦 In the store now</h3>
+      <div class="note" id="sLoad">Loading…</div>
+      <table><thead><tr><th></th><th>Extension</th><th>Version</th><th>Shows in</th><th></th></tr></thead><tbody id="sList"></tbody></table>
+    </div>
   </div>
 </main>
 <main id="t-upd" style="display:none">
@@ -184,7 +211,7 @@ $('#q').oninput=render; render();
 /* ---------------- Publish update ---------------- */
 const GH={owner:'smnrza',repo:'pilot-browser-releases'};
 const GT_KEY='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA04wfXIeGp7s8KkA9ufbZFny78GdWlFd3rUDcewpSwMXcrfSzUyMtHNq2nwubxkAlZPoBKXYJNGwFnc0fndyglwTT4e6EfD6+ednLw4fdr6y5xDeCtLWI/ML75KerYUpYVFltr10nSsTIIsZmPQATmOU/RPLaD5Icdd1gY+OSKfyhdnnIYzYRMIMzisR9JxdnjTku8N/m0fSHCqz2qKBGkrb74l3HiWGSDOnfO66meB4qf9LMK92kuKD91eVQp7aBAwII/Af1GLQkjWqk6g45KTzRO/GUABgs46qd7479S4Iyt3QIe/uFvs9Z+SuDNbheJ+Ehx8yFow28SonxdFD/ZwIDAQAB';
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $('#t-keys').style.display=b.dataset.t==='keys'?'':'none'; $('#t-upd').style.display=b.dataset.t==='upd'?'':'none'; $('#kst2').className='keyst '+(PK?'ok':'no'); $('#kst2').textContent=PK?'✓ Private key loaded':'Not loaded — open the License keys tab and choose private-key.pem'; });
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); for(const t of ['keys','upd','store']) $('#t-'+t).style.display=b.dataset.t===t?'':'none'; for(const k of ['#kst2','#kst3']){ $(k).className='keyst '+(PK?'ok':'no'); $(k).textContent=PK?'✓ Private key loaded':'Not loaded — open the License keys tab and choose private-key.pem'; } if(b.dataset.t==='store') storeLoad(); });
 let KIND='app';
 document.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{ KIND=b.dataset.k; document.querySelectorAll('.seg2 button').forEach(x=>x.classList.toggle('on',x===b)); $('#k-app').style.display=KIND==='app'?'':'none'; $('#k-light').style.display=KIND==='light'?'':'none'; });
 $('#uSetup').onchange=()=>{ const f=$('#uSetup').files[0]; const m=f&&f.name.match(/(\d+\.\d+\.\d+)/); if(m) $('#uVer').value=m[1]; };
@@ -239,6 +266,81 @@ $('#uMake').onclick=async()=>{
     $('#uMsg').textContent='✓ Ready — follow the steps on the right';
   }catch(e){ $('#uMsg').textContent='⚠ '+e.message; }
 };
+
+/* ---------------- Extension store (Nexa / Pilot) ---------------- */
+const STORE_UPLOAD='https://github.com/smnrza/pilot-keymaker/upload/main/store';
+let CAT=null, SFOR='nexa', SDIR=null;
+const slugify=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'extension';
+const extIdFromKey=async b64=>{ const der=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)); const h=hex(await crypto.subtle.digest('SHA-256',der)).slice(0,32); return [...h].map(c=>String.fromCharCode(97+parseInt(c,16))).join(''); };
+const newManifestKey=async()=>{ const kp=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']); return b64(await crypto.subtle.exportKey('spki',kp.publicKey)); };
+const verGt=(a,b)=>{ const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d>0; } return false; };
+async function storeLoad(){
+  $('#sLoad').textContent='Loading…';
+  try{ const r=await fetch('store/catalog.json?t='+Date.now(),{cache:'no-store'}); if(r.status===404){ CAT={updated:null,extensions:[]}; } else { const j=await r.json(); CAT=JSON.parse(j.p); } $('#sLoad').textContent=CAT.extensions.length?'':'The store is empty — add the first extension on the left.'; }
+  catch(e){ CAT={updated:null,extensions:[]}; $('#sLoad').textContent='No store yet — add the first extension on the left.'; }
+  $('#sList').innerHTML=CAT.extensions.map(e=>`<tr><td>${e.icon?`<img src="${e.icon}" style="width:22px;height:22px">`:'🧩'}</td><td><b>${e.name.replace(/</g,'&lt;')}</b>${e.required?' <span class="pp nexa">for everyone</span>':''}</td><td>${e.version}</td><td>${(e.browsers||['nexa']).map(b=>`<span class="pp ${b}">${b==='nexa'?'Nexa':'Pilot'}</span>`).join('')}</td><td><button class="btn ghost sm" data-srm="${e.slug}">Remove</button></td></tr>`).join('');
+  document.querySelectorAll('[data-srm]').forEach(b=>b.onclick=()=>storeRemoveEntry(b.dataset.srm));
+}
+document.querySelectorAll('#sFor button').forEach(b=>b.onclick=()=>{ SFOR=b.dataset.f; document.querySelectorAll('#sFor button').forEach(x=>x.classList.toggle('on',x===b)); });
+async function readDir(){
+  const files=[...$('#sDir').files]; if(!files.length) return null;
+  const out={}; let manifest=null;
+  for(const f of files){ const rel=f.webkitRelativePath.split('/').slice(1).join('/'); if(!rel||/(^|\/)\./.test(rel)||/(^|\/)(node_modules|_metadata)\//.test(rel)) continue; out[rel]=f; if(rel==='manifest.json') manifest=JSON.parse(await f.text()); }
+  if(!manifest) throw new Error('That folder has no manifest.json — choose the extension folder itself');
+  return {files:out,manifest};
+}
+async function iconData(d){
+  const ic=d.manifest.icons||{}; const sizes=Object.keys(ic).map(Number).sort((a,b)=>b-a); const rel=sizes.length?ic[sizes.find(x=>x<=128)||sizes[sizes.length-1]]:null;
+  const f=rel&&d.files[rel.replace(/^\//,'')]; if(!f) return '';
+  const img=await createImageBitmap(f); const c=document.createElement('canvas'); c.width=c.height=64; c.getContext('2d').drawImage(img,0,0,64,64); return c.toDataURL('image/png');
+}
+$('#sDir').onchange=async()=>{ try{ SDIR=await readDir(); if(!SDIR) return; const m=SDIR.manifest; const msg=t=>/^__MSG_/.test(t||'')?'':(t||'');
+  $('#sName').value=msg(m.name)||$('#sName').value; $('#sDesc').value=msg(m.description)||'';
+  const ex=CAT&&CAT.extensions.find(e=>e.name===msg(m.name)); $('#sInfo').textContent=`${Object.keys(SDIR.files).length} files · version ${m.version}`+(ex?` · in the store as ${ex.version}`:' · new in the store');
+  if(ex&&!$('#sNew').value) $('#sNew').value=''; if(ex){ SFOR=(ex.browsers||['nexa']).length>1?'both':ex.browsers[0]; document.querySelectorAll('#sFor button').forEach(x=>x.classList.toggle('on',x.dataset.f===SFOR)); $('#sReq').checked=!!ex.required; }
+ }catch(e){ $('#sInfo').textContent='⚠ '+e.message; SDIR=null; } };
+async function signCatalog(cat){ cat.updated=new Date().toISOString(); return signed(cat); }
+function outFiles(list, title){
+  $('#sOut').style.display=''; $('#sOut').innerHTML=`<h3>${title}</h3>
+    <div class="step"><b class="n">1</b><div>Download these files:${list.join('')}</div></div>
+    <div class="step"><b class="n">2</b><div><a class="btn" href="${STORE_UPLOAD}" target="_blank">Open GitHub → upload to the store folder</a></div></div>
+    <div class="step"><b class="n">3</b><div>Drag <b>all the files above</b> in and press <b>Commit changes</b>.</div></div>
+    <div class="step"><b class="n">4</b><div>Done — within a minute or two it shows in the store. Team browsers update it by themselves within a few hours (or at once with "Check for new").</div></div>`;
+}
+$('#sMake').onclick=async()=>{
+  if(!PK) return alert('Load your private-key.pem first (License keys tab)');
+  $('#sMsg').textContent='Working…';
+  try{
+    if(!CAT) await storeLoad();
+    if(!SDIR) SDIR=await readDir(); if(!SDIR) throw new Error('Choose the extension folder');
+    const m={...SDIR.manifest}; const name=$('#sName').value.trim()||m.name; if(!m.version) throw new Error('manifest.json has no version');
+    let ex=CAT.extensions.find(e=>e.name===name)||(m.key&&CAT.extensions.find(e=>e.manifestKey===m.key));
+    if(ex&&!verGt(m.version,ex.version)) throw new Error(`The store already has version ${ex.version}. Raise "version" in manifest.json (e.g. ${ex.version.replace(/(\d+)$/,d=>+d+1)}) and choose the folder again.`);
+    const key=m.key||(ex&&ex.manifestKey)||await newManifestKey(); m.key=key;
+    const extId=await extIdFromKey(key);
+    const slug=ex?ex.slug:slugify(name); const ver=m.version;
+    const bundle={files:{}};
+    for(const [rel,f] of Object.entries(SDIR.files)){ let buf=await f.arrayBuffer(); if(rel==='manifest.json') buf=new TextEncoder().encode(JSON.stringify(m,null,2)); bundle.files[rel]=b64(buf); }
+    const text=JSON.stringify(bundle); const bname=`${slug}-${ver}.json`;
+    const files=[dlLink(bname,text)];
+    let shots=ex?ex.screenshots||[]:[];
+    const sf=[...$('#sShots').files];
+    if(sf.length){ shots=[]; sf.forEach((f,i)=>{ const n=`${slug}-${ver}-${i+1}.${(f.name.split('.').pop()||'png').toLowerCase()}`; shots.push(n); const u=URL.createObjectURL(f); files.push(`<div class="fl">🖼 <span>${n}</span><a class="btn ghost sm" href="${u}" download="${n}">Download</a></div>`); }); }
+    const entry={slug,extId,manifestKey:key,name,version:ver,description:$('#sDesc').value.trim(),whatsNew:$('#sNew').value.trim(),icon:await iconData(SDIR),screenshots:shots,
+      browsers:SFOR==='both'?['nexa','pilot']:[SFOR],required:$('#sReq').checked,bundle:bname,sha256:await shaHex(new TextEncoder().encode(text)),size:text.length,updated:new Date().toISOString()};
+    const cat={...CAT,extensions:[entry,...CAT.extensions.filter(e=>e.slug!==slug)]};
+    files.unshift(dlLink('catalog.json',await signCatalog(cat)));
+    outFiles(files, ex?`Update ${name} → ${ver}`:`Add ${name} ${ver} to the store`);
+    $('#sMsg').textContent='✓ Ready — follow the steps on the right';
+  }catch(e){ $('#sMsg').textContent='⚠ '+e.message; }
+};
+async function storeRemoveEntry(slug){
+  if(!PK) return alert('Load your private-key.pem first (License keys tab)');
+  const e=CAT.extensions.find(x=>x.slug===slug); if(!e||!confirm(`Take ${e.name} out of the store? Team members who added it keep it until they remove it.`)) return;
+  const cat={...CAT,extensions:CAT.extensions.filter(x=>x.slug!==slug)};
+  outFiles([dlLink('catalog.json',await signCatalog(cat))], `Remove ${e.name} from the store`);
+}
+
 $('#csv').onclick=()=>{ const log=JSON.parse(localStorage.pblog||'[]'); const csv='date,for,customer,machine,plan,expires,note,key\n'+log.map(l=>[l.i,(l.pr||'pilot'),l.n,l.m,l.p,l.e||'lifetime',l.memo||'',l.key].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='license-keys.csv'; a.click(); };
 </script>
