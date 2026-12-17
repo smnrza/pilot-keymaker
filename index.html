@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilot Browser — Key Maker</title>
+<html><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilot &amp; Nexa — Key Maker</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Inter,system-ui,sans-serif;background:#f4f6fb;color:#1c2330}
 header{background:#fff;border-bottom:1px solid #e3e8f2;padding:14px 28px;display:flex;align-items:center;gap:12px}
@@ -22,14 +22,15 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px
 td.k{font-family:Consolas,monospace;font-size:11px;color:#677084;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .exp{color:#d93a3a}.soon{color:#d9822b}
 .tabs{margin-left:auto;display:flex;gap:6px}.tabs button{border:1px solid #e3e8f2;background:#f3f5f9;border-radius:9px;padding:7px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}.tabs button.on{background:#2f6fec;color:#fff;border-color:#2f6fec}
+.prod{display:flex;gap:8px;margin-bottom:4px}.prod button{flex:1;border:1px solid #e3e8f2;background:#f7f9fc;border-radius:10px;padding:10px 8px;font:600 13px inherit;font-family:inherit;cursor:pointer}.prod button.on{border-color:#2f6fec;background:#eef4ff;color:#1f4fd1}.pp{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:3px}.pp.pilot{background:#eef4ff;color:#2f6fec}.pp.nexa{background:#f2ecff;color:#6d3fd8}
 .seg2{display:flex;gap:8px;margin-bottom:6px}.seg2 button{flex:1;border:1px solid #e3e8f2;background:#f7f9fc;border-radius:10px;padding:10px;font:600 13px inherit;font-family:inherit;cursor:pointer;text-align:left}.seg2 button small{display:block;font-weight:400;color:#677084;font-size:11.5px}.seg2 button.on{border-color:#2f6fec;background:#eef4ff}
 .step{display:flex;gap:10px;margin:12px 0;align-items:flex-start;font-size:13px;color:#1c2330}.step b.n{width:22px;height:22px;border-radius:50%;background:#2f6fec;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
 .fl{display:flex;align-items:center;gap:8px;background:#f7f9fc;border:1px solid #eef1f6;border-radius:8px;padding:7px 10px;margin:5px 0;font-size:12.5px}.fl span{flex:1}
 a.btn{display:inline-block;text-decoration:none}
 code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px 7px;font-size:12.5px}
 </style></head><body>
-<header><h1>Pilot <span>Browser</span> · Key Maker</h1><span class="tag">PRIVATE — only for Reza</span>
-<nav class="tabs"><button class="on" data-t="keys">🔑 License keys</button><button data-t="upd">⬆ Publish update</button></nav></header>
+<header><h1>Pilot <span>&amp;</span> Nexa · Key Maker</h1><span class="tag">PRIVATE — only for Reza</span>
+<nav class="tabs"><button class="on" data-t="keys">🔑 License keys</button><button data-t="upd">⬆ Publish update (Pilot)</button></nav></header>
 <main id="t-keys">
   <div>
     <div class="card">
@@ -50,8 +51,10 @@ code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px
     </div>
     <div class="card" style="margin-top:16px">
       <h3>🔑 Make a license key</h3>
+      <label>Key for</label>
+      <div class="prod" id="prod"><button data-p="pilot" class="on">Pilot Browser</button><button data-p="nexa">Nexa Browser</button><button data-p="both">Both</button></div>
       <label>Customer name</label><input id="name" placeholder="e.g. Rafi Ahmed">
-      <label>Machine ID (from the customer's activation screen)</label><input id="mid" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <label>Machine ID (from the customer's activation screen — Pilot and Nexa show the same ID)</label><input id="mid" placeholder="XXXX-XXXX-XXXX-XXXX">
       <label class="chk"><input type="checkbox" id="anypc"> Works on any computer (not locked to one PC)</label>
       <div class="row">
         <div><label>Plan</label><select id="plan"><option value="7">Trial · 7 days</option><option value="30" selected>Monthly · 30 days</option><option value="90">3 months</option><option value="180">6 months</option><option value="365">Yearly · 365 days</option><option value="0">Lifetime</option><option value="c">Custom days…</option></select></div>
@@ -65,7 +68,7 @@ code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px
   </div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3>📋 Issued keys</h3><div><input id="q" placeholder="Search…" style="width:180px;padding:6px 10px"> <button class="btn ghost sm" id="csv">Export CSV</button></div></div>
-    <table><thead><tr><th>Date</th><th>Customer</th><th>Machine</th><th>Plan</th><th>Expires</th><th>Key</th><th></th></tr></thead><tbody id="log"></tbody></table>
+    <table><thead><tr><th>Date</th><th>For</th><th>Customer</th><th>Machine</th><th>Plan</th><th>Expires</th><th>Key</th><th></th></tr></thead><tbody id="log"></tbody></table>
     <p class="note">The list is kept in this browser. Export CSV now and then as a backup.</p>
   </div>
 </main>
@@ -136,6 +139,11 @@ const fmt=d=>d.toISOString().slice(0,10);
 function setExp(){ const v=$('#plan').value; if(v==='c'){ const d=prompt('How many days?','15'); if(!d) return; $('#plan').dataset.days=d; } const days=v==='c'?+$('#plan').dataset.days:+v; $('#exp').value=days>0?fmt(new Date(Date.now()+days*864e5)):''; $('#exp').disabled=days===0; }
 $('#plan').onchange=setExp; setExp();
 $('#anypc').onchange=()=>{ $('#mid').disabled=$('#anypc').checked; };
+const PRODUCTS={pilot:{label:'Pilot Browser',prefix:'PB1'},nexa:{label:'Nexa Browser',prefix:'NX1',app:'nexa'}};
+let PROD=localStorage.kmProd||'pilot';
+const showProd=()=>document.querySelectorAll('#prod button').forEach(b=>b.classList.toggle('on',b.dataset.p===PROD));
+document.querySelectorAll('#prod button').forEach(b=>b.onclick=()=>{ PROD=b.dataset.p; localStorage.kmProd=PROD; showProd(); }); showProd();
+let MADE=[]; // keys from the last "Make key"
 $('#make').onclick=async()=>{
   if(!PK) return alert('Load your private-key.pem first');
   const name=$('#name').value.trim(); if(!name) return alert('Enter the customer name');
@@ -143,19 +151,32 @@ $('#make').onclick=async()=>{
   if(mid!=='*' && !/^[0-9A-F]{4}(-[0-9A-F]{4}){3}$/.test(mid)) return alert('Machine ID looks wrong — it should look like 3E4C-24B0-0726-633C');
   const planTxt=$('#plan').selectedOptions[0].textContent.replace('Custom days…',($('#plan').dataset.days||'')+' days');
   const payload={n:name,m:mid,e:$('#plan').value==='0'?null:($('#exp').value||null),p:planTxt,i:fmt(new Date())};
-  const body=b64uStr(JSON.stringify(payload));
-  const sig=await crypto.subtle.sign({name:'Ed25519'},PK,new TextEncoder().encode(body));
-  const key='PB1-'+body+'.'+b64u(sig);
-  $('#key').value=key; $('#out').style.display='block';
-  const log=JSON.parse(localStorage.pblog||'[]'); log.unshift({...payload,memo:$('#memo').value.trim(),key}); localStorage.pblog=JSON.stringify(log); render();
+  MADE=[];
+  const log=JSON.parse(localStorage.pblog||'[]');
+  for(const pr of PROD==='both'?['pilot','nexa']:[PROD]){
+    const P=PRODUCTS[pr];
+    const pl=P.app?{a:P.app,...payload}:payload;   // Pilot keys stay exactly as before
+    const body=b64uStr(JSON.stringify(pl));
+    const sig=await crypto.subtle.sign({name:'Ed25519'},PK,new TextEncoder().encode(body));
+    const key=P.prefix+'-'+body+'.'+b64u(sig);
+    MADE.push({pr,key});
+    log.unshift({...payload,pr,memo:$('#memo').value.trim(),key});
+  }
+  $('#key').value=MADE.length>1?MADE.map(k=>PRODUCTS[k.pr].label+':\n'+k.key).join('\n\n'):MADE[0].key;
+  $('#out').style.display='block';
+  localStorage.pblog=JSON.stringify(log); render();
 };
 $('#copy').onclick=()=>{ navigator.clipboard.writeText($('#key').value); $('#copy').textContent='Copied ✓'; setTimeout(()=>$('#copy').textContent='Copy key',1400); };
-$('#copymsg').onclick=()=>{ const l=JSON.parse(localStorage.pblog||'[]')[0]; navigator.clipboard.writeText(`Your Pilot Browser license key${l&&l.e?' (valid until '+l.e+')':' (lifetime)'}:\n\n${$('#key').value}\n\nOpen Pilot Browser, paste the key and press Activate.\n— Reza · ThinkSys IT`); $('#copymsg').textContent='Copied ✓'; setTimeout(()=>$('#copymsg').textContent='Copy with message',1400); };
+$('#copymsg').onclick=()=>{ const l=JSON.parse(localStorage.pblog||'[]')[0]; const until=l&&l.e?' (valid until '+l.e+')':' (lifetime)';
+  const txt=MADE.length>1
+    ? `Your license keys${until}:\n\n${MADE.map(k=>PRODUCTS[k.pr].label+':\n'+k.key).join('\n\n')}\n\nOpen each browser, paste its own key and press Activate.\n— Reza · ThinkSys IT`
+    : `Your ${PRODUCTS[(MADE[0]||{pr:'pilot'}).pr].label} license key${until}:\n\n${$('#key').value}\n\nOpen ${PRODUCTS[(MADE[0]||{pr:'pilot'}).pr].label}, paste the key and press Activate.\n— Reza · ThinkSys IT`;
+  navigator.clipboard.writeText(txt); $('#copymsg').textContent='Copied ✓'; setTimeout(()=>$('#copymsg').textContent='Copy with message',1400); };
 function render(){
   const q=$('#q').value.toLowerCase(), now=fmt(new Date()), soon=fmt(new Date(Date.now()+7*864e5));
   const log=JSON.parse(localStorage.pblog||'[]').filter(l=>(l.n+' '+l.m+' '+(l.memo||'')).toLowerCase().includes(q));
-  $('#log').innerHTML=log.map((l,i)=>`<tr><td>${l.i}</td><td>${l.n.replace(/</g,'&lt;')}${l.memo?`<div class="note">${l.memo.replace(/</g,'&lt;')}</div>`:''}</td><td>${l.m==='*'?'Any PC':l.m}</td><td>${l.p}</td>
-    <td class="${l.e&&l.e<now?'exp':l.e&&l.e<=soon?'soon':''}">${l.e||'Lifetime'}</td><td class="k" title="${l.key}">${l.key}</td><td><button class="btn ghost sm" data-c="${i}">Copy</button></td></tr>`).join('')||'<tr><td colspan="7" class="note" style="text-align:center;padding:20px">No keys yet</td></tr>';
+  $('#log').innerHTML=log.map((l,i)=>`<tr><td>${l.i}</td><td><span class="pp ${l.pr||'pilot'}">${(l.pr||'pilot')==='nexa'?'Nexa':'Pilot'}</span></td><td>${l.n.replace(/</g,'&lt;')}${l.memo?`<div class="note">${l.memo.replace(/</g,'&lt;')}</div>`:''}</td><td>${l.m==='*'?'Any PC':l.m}</td><td>${l.p}</td>
+    <td class="${l.e&&l.e<now?'exp':l.e&&l.e<=soon?'soon':''}">${l.e||'Lifetime'}</td><td class="k" title="${l.key}">${l.key}</td><td><button class="btn ghost sm" data-c="${i}">Copy</button></td></tr>`).join('')||'<tr><td colspan="8" class="note" style="text-align:center;padding:20px">No keys yet</td></tr>';
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ navigator.clipboard.writeText(log[+b.dataset.c].key); b.textContent='✓'; });
 }
 $('#q').oninput=render; render();
@@ -218,7 +239,7 @@ $('#uMake').onclick=async()=>{
     $('#uMsg').textContent='✓ Ready — follow the steps on the right';
   }catch(e){ $('#uMsg').textContent='⚠ '+e.message; }
 };
-$('#csv').onclick=()=>{ const log=JSON.parse(localStorage.pblog||'[]'); const csv='date,customer,machine,plan,expires,note,key\n'+log.map(l=>[l.i,l.n,l.m,l.p,l.e||'lifetime',l.memo||'',l.key].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='pilot-browser-keys.csv'; a.click(); };
+$('#csv').onclick=()=>{ const log=JSON.parse(localStorage.pblog||'[]'); const csv='date,for,customer,machine,plan,expires,note,key\n'+log.map(l=>[l.i,(l.pr||'pilot'),l.n,l.m,l.p,l.e||'lifetime',l.memo||'',l.key].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='license-keys.csv'; a.click(); };
 </script>
 </body></html>
