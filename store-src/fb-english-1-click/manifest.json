@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "FB English — 1 Click",
+  "version": "1.0.0",
+  "description": "One click: switch this profile's Facebook to English (US). Made by Reza · ThinkSys IT.",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Switch Facebook to English (1 click)",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.facebook.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAskgueUhpAvsPxhsolFRt5Jv097j3Cri1IAZ3DEeqIlHL1CXvJCb9vuJIwdwQISOZv2jSBB/BW5ArUdkGywU1apfL3K47BZ1xc9SwpC9LsXyiGXfLR9/BbkgyZd8VyJqb8MMy6sveop1gC2LVNguw2ccfU+lxvRd9bKlrWrBmwdpz1ct3z6rNI+YWbr6JYAXwFeVUoHEGC/dpt9atFqUG1keDavgLPHgZ+SsOGVvpeYz2OKSL8bAqKRuH7B0wFNMS7Q7jaOf7NbjeshLmjJdoTeV8YTotRY4WgH2LkhFpTkrEZ/ZgK9GdkD+EE0+EzdPmtdr2RRGaztiPJH1JhqMZXQIDAQAB"
+}

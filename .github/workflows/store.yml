@@ -1,0 +1,30 @@
+# Publishes the Nexa / Pilot Extension Store by itself.
+# Put an extension folder in store-src/<name>/ (or change one and raise its version) and push:
+# this builds the store files, signs the list with the STORE_SIGN_KEY secret and commits them to store/.
+# The browsers only accept a list signed with this key, so nobody without the secret can add extensions.
+name: Build extension store
+on:
+  push:
+    branches: [main]
+    paths: ['store-src/**', '.github/scripts/build-store.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: store, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and sign the store
+        env:
+          STORE_SIGN_KEY: ${{ secrets.STORE_SIGN_KEY }}
+        run: node .github/scripts/build-store.js
+      - name: Commit the store files
+        run: |
+          git config user.name "store-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store
+          if git diff --cached --quiet; then echo "No store changes"; exit 0; fi
+          git commit -m "Store: update extensions [skip ci]"
+          git push

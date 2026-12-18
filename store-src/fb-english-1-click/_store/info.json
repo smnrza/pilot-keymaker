@@ -1,0 +1,9 @@
+{
+  "description": "One click: this profile's Facebook switches to English (US). Works when logged out too.",
+  "whatsNew": "First version",
+  "browsers": [
+    "nexa",
+    "pilot"
+  ],
+  "required": false
+}
