@@ -48,6 +48,11 @@ code.t{background:#f3f5f9;border:1px solid #e3e8f2;border-radius:6px;padding:2px
         <div class="note" style="margin-top:6px">Saved only in this browser on this device. Open the Key Maker in the same browser next time to skip this.</div>
       </div>
       <div class="keyst no" id="kst">No private key loaded</div>
+      <div id="secretBox" style="display:none;margin-top:10px;padding:10px 12px;border:1px dashed #c7d2fe;border-radius:10px;background:#f5f7ff">
+        <b>One-time: let GitHub publish the Extension Store for you</b>
+        <div class="note" style="margin:4px 0 8px">Copies your key and opens GitHub's secret page. There: Name <code>STORE_SIGN_KEY</code> → paste into Secret → <b>Add secret</b>. The key goes only to your own GitHub repo.</div>
+        <button class="btn" id="copySecret" style="flex:none">📋 Copy key &amp; open GitHub</button> <span class="note" id="copyMsg"></span>
+      </div>
     </div>
     <div class="card" style="margin-top:16px">
       <h3>🔑 Make a license key</h3>
@@ -145,7 +150,7 @@ async function openPem(pw){ const o=JSON.parse(localStorage.pbpkEnc); const pt=a
 delete localStorage.pbpk;   // older Key Maker kept it unencrypted
 let loadedPem='';
 const isSaved=()=>!!localStorage.pbpkEnc;
-const showBoxes=()=>{
+let showBoxes=()=>{
   $('#unlockBox').style.display=(isSaved()&&!PK)?'':'none';
   $('#pickBox').style.display=isSaved()?'none':'';          // once saved, nothing to choose
   $('#chooseRow').style.display=PK?'none':'';               // key already in memory: just offer Save
@@ -162,6 +167,10 @@ $('#unlock').onclick=async()=>{ $('#unlock').textContent='…'; try{ const pem=a
 $('#upw').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#unlock').click(); });
 $('#forget').onclick=()=>{ if(confirm('Remove the saved key from this device? You will need private-key.pem again.')){ delete localStorage.pbpkEnc; PK=null; $('#kst').className='keyst no'; $('#kst').textContent='No private key loaded'; showBoxes(); } };
 showBoxes();
+const _sb=showBoxes; showBoxes=()=>{ _sb(); $('#secretBox').style.display=PK&&loadedPem?'':'none'; }; showBoxes();
+$('#copySecret').onclick=async()=>{ if(!loadedPem) return alert('Unlock your key first'); try{ await navigator.clipboard.writeText(loadedPem); }catch(e){ const t=document.createElement('textarea'); t.value=loadedPem; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  $('#copyMsg').textContent='✓ Copied — paste it on the GitHub page that just opened, then clear your clipboard by copying something else.';
+  window.open('https://github.com/smnrza/pilot-keymaker/settings/secrets/actions/new','_blank'); };
 const fmt=d=>d.toISOString().slice(0,10);
 function setExp(){ const v=$('#plan').value; if(v==='c'){ const d=prompt('How many days?','15'); if(!d) return; $('#plan').dataset.days=d; } const days=v==='c'?+$('#plan').dataset.days:+v; $('#exp').value=days>0?fmt(new Date(Date.now()+days*864e5)):''; $('#exp').disabled=days===0; }
 $('#plan').onchange=setExp; setExp();
